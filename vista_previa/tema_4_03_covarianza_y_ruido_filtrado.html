@@ -7803,6 +7803,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Muestras-que-comparten-ruido:-covarianza,-promedio-y-filtrado">Muestras que comparten ruido: covarianza, promedio y filtrado<a class="anchor-link" href="#Muestras-que-comparten-ruido:-covarianza,-promedio-y-filtrado">¶</a></h1><p><strong>Tema 4 · Apartados 4.4–4.5 · Demostración orientativa: 10–20 minutos.</strong></p>
 <p>Ver por qué promediar muestras correladas puede ayudar poco y cómo un filtro crea memoria y cambia el espectro.</p>
+<p>También visualizaremos una densidad conjunta y sus dos marginales para distinguir las propiedades de cada muestra de su dependencia.</p>
 </div>
 </div>
 </div>
@@ -7850,7 +7851,7 @@ omega es la frecuencia angular en radianes por muestra; el eje de la figura la d
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Par%C3%A1metros-del-ejemplo">Parámetros del ejemplo<a class="anchor-link" href="#Par%C3%A1metros-del-ejemplo">¶</a></h2><p>Los resultados guardados corresponden a estos valores. El cuaderno permite modificarlos y recalcular las gráficas.</p>
+<h2 id="Par%C3%A1metros-del-cuaderno">Parámetros del cuaderno<a class="anchor-link" href="#Par%C3%A1metros-del-cuaderno">¶</a></h2><p>Estos valores corresponden a los resultados guardados. El explorador de densidades que aparece más abajo tiene sus propios controles en esta página. Para modificar también los experimentos de promedio y filtrado, abre el cuaderno en Colab.</p>
 </div>
 </div>
 </div>
@@ -7862,6 +7863,18 @@ omega es la frecuencia angular en radianes por muestra; el eje de la figura la d
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1">#@title Parámetros</span>
+<span class="c1">#@markdown **Densidad conjunta y marginales (primera figura)**</span>
+<span class="n">mu1_densidad</span> <span class="o">=</span> <span class="mf">0.0</span> <span class="c1">#@param {type:"slider", min:-1.5, max:1.5, step:0.1}</span>
+<span class="n">mu2_densidad</span> <span class="o">=</span> <span class="mf">0.0</span> <span class="c1">#@param {type:"slider", min:-1.5, max:1.5, step:0.1}</span>
+<span class="n">sigma1_densidad</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="c1">#@param {type:"slider", min:0.4, max:1.4, step:0.1}</span>
+<span class="n">sigma2_densidad</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="c1">#@param {type:"slider", min:0.4, max:1.4, step:0.1}</span>
+<span class="n">rho_densidad</span> <span class="o">=</span> <span class="mf">0.8</span> <span class="c1">#@param {type:"slider", min:-0.95, max:0.95, step:0.05}</span>
+<span class="n">corte_z</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="c1">#@param {type:"slider", min:-2, max:2, step:0.1}</span>
+<span class="k">assert</span> <span class="o">-</span><span class="mf">1.5</span> <span class="o">&lt;=</span> <span class="n">mu1_densidad</span> <span class="o">&lt;=</span> <span class="mf">1.5</span> <span class="ow">and</span> <span class="o">-</span><span class="mf">1.5</span> <span class="o">&lt;=</span> <span class="n">mu2_densidad</span> <span class="o">&lt;=</span> <span class="mf">1.5</span>
+<span class="k">assert</span> <span class="mf">0.4</span> <span class="o">&lt;=</span> <span class="n">sigma1_densidad</span> <span class="o">&lt;=</span> <span class="mf">1.4</span> <span class="ow">and</span> <span class="mf">0.4</span> <span class="o">&lt;=</span> <span class="n">sigma2_densidad</span> <span class="o">&lt;=</span> <span class="mf">1.4</span>
+<span class="k">assert</span> <span class="nb">abs</span><span class="p">(</span><span class="n">rho_densidad</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mf">.95</span> <span class="ow">and</span> <span class="nb">abs</span><span class="p">(</span><span class="n">corte_z</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">2</span>
+
+<span class="c1">#@markdown **Promedio y ruido filtrado (figuras posteriores)**</span>
 <span class="n">rho</span> <span class="o">=</span> <span class="mf">0.8</span> <span class="c1">#@param {type:"slider", min:-0.95, max:0.95, step:0.05}</span>
 <span class="n">a</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="c1">#@param {type:"slider", min:-1, max:1, step:0.1}</span>
 <span class="n">sigma</span> <span class="o">=</span> <span class="mf">0.2</span> <span class="c1">#@param {type:"slider", min:0.1, max:0.8, step:0.1}</span>
@@ -7873,6 +7886,61 @@ omega es la frecuencia angular en radianes por muestra; el eje de la figura la d
 <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">semilla</span><span class="p">,</span><span class="nb">int</span><span class="p">)</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">semilla</span> <span class="o">&lt;=</span> <span class="mi">999999</span>
 </pre></div>
 </div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=86d37ee9">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Densidad-conjunta-y-densidades-marginales">Densidad conjunta y densidades marginales<a class="anchor-link" href="#Densidad-conjunta-y-densidades-marginales">¶</a></h2><p>Un receptor puede observar dos muestras de una misma transmisión. La <strong>densidad conjunta</strong> describe cómo se distribuyen las parejas de valores; las <strong>densidades marginales</strong> describen cada muestra por separado, sin especificar el valor de la otra. Conocer solo las marginales no permite saber si las dos observaciones aportan información independiente: esa diferencia puede afectar a la precisión al combinarlas.</p>
+<p><strong>Ejemplo:</strong> consideramos un par <strong>conjuntamente gaussiano</strong> $\mathbf{Y}=(Y_1,Y_2)^T$. Sus medias son $\mu_1,\mu_2$, sus desviaciones típicas son $\sigma_1,\sigma_2&gt;0$ y su coeficiente de correlación es $-1&lt;\rho&lt;1$. Estas cinco cantidades determinan la distribución conjunta. Su matriz de covarianza es</p>
+<p>$$\mathbf{C}_Y=\begin{pmatrix}\sigma_1^2&amp;\rho\sigma_1\sigma_2\\\rho\sigma_1\sigma_2&amp;\sigma_2^2\end{pmatrix}.$$</p>
+<p>Para escribir la densidad de forma compacta, utilizamos $u=(y_1-\mu_1)/\sigma_1$ y $v=(y_2-\mu_2)/\sigma_2$, es decir, medimos la distancia a cada media en unidades de su desviación típica:</p>
+<p>$$f_{\mathbf{Y}}(y_1,y_2)=\frac{\exp\!\left[-\frac{u^2-2\rho uv+v^2}{2(1-\rho^2)}\right]}{2\pi\sigma_1\sigma_2\sqrt{1-\rho^2}}.$$</p>
+<p><strong>Cómo leer las tres gráficas:</strong></p>
+<ul>
+<li><strong>Centro (azul):</strong> representa la densidad conjunta $f_{\mathbf{Y}}(y_1,y_2)$. Un color más oscuro indica mayor densidad de parejas cercanas a ese punto. Para obtener la probabilidad de una <strong>región</strong>, hay que integrar la densidad sobre esa región; la probabilidad de una pareja exacta es cero en este modelo continuo. Una elipse inclinada muestra correlación: con $\rho&gt;0$, ambas componentes tienden a alejarse de sus medias en el mismo sentido; con $\rho&lt;0$, en sentidos opuestos.</li>
+<li><strong>Arriba (verde):</strong> representa la densidad marginal de $Y_1$. Imagina que colapsas toda la masa azul hacia el eje horizontal. Para cada valor fijo $y_1$, se integra la densidad conjunta respecto a $y_2$ desde $-\infty$ hasta $\infty$, reuniendo todas las posibilidades de la segunda componente:</li>
+</ul>
+<p>$$f_{Y_1}(y_1)=\int_{-\infty}^{\infty}f_{\mathbf{Y}}(y_1,y_2)\,dy_2
+=\frac{1}{\sqrt{2\pi}\sigma_1}\exp\!\left[-\frac{(y_1-\mu_1)^2}{2\sigma_1^2}\right].$$</p>
+<ul>
+<li><strong>Derecha (naranja):</strong> representa la densidad marginal de $Y_2$. Se obtiene del mismo modo, pero integrando respecto a $y_1$, para reunir todas las posibilidades de la primera componente:</li>
+</ul>
+<p>$$f_{Y_2}(y_2)=\int_{-\infty}^{\infty}f_{\mathbf{Y}}(y_1,y_2)\,dy_1
+=\frac{1}{\sqrt{2\pi}\sigma_2}\exp\!\left[-\frac{(y_2-\mu_2)^2}{2\sigma_2^2}\right].$$</p>
+<p>La <strong>línea rosa</strong> fija un valor $y_1=c$. La integral de la densidad a lo largo de esa línea vertical es el valor $f_{Y_1}(c)$ indicado por el punto rosa en la curva verde. Es un valor de <strong>densidad</strong>, no una probabilidad ni una densidad condicionada. El control de la línea indica la distancia a $\mu_1$ en unidades de $\sigma_1$: $c=\mu_1+z_c\sigma_1$, donde $z_c$ es el valor del control.</p>
+<p><strong>Lectura inicial:</strong> con $\mu_1=\mu_2=0$, $\sigma_1=\sigma_2=1$, $\rho=0.8$ y $c=1$, la covarianza es $0.8$ y $f_{Y_1}(1)=\exp(-1/2)/\sqrt{2\pi}\simeq0.242$. Aunque cambiemos $\rho$, esta densidad marginal conserva el mismo valor.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2dfa678b">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div data-gaussiana-conjunta=""><p>El explorador requiere JavaScript. También puedes abrir el cuaderno en Colab para generar esta figura y cambiar sus parámetros.</p></div>
+<script src="../interactivos/gaussiana_conjunta.js"></script>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f99d933b">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Experimenta-y-comprueba">Experimenta y comprueba<a class="anchor-link" href="#Experimenta-y-comprueba">¶</a></h3><ol>
+<li>Sin tocar las medias ni las desviaciones típicas, compara $\rho=0.8$, $0$ y $-0.8$. ¿Qué cambia en el centro y qué se conserva arriba y a la derecha?</li>
+<li>Cambia solo $\mu_1$ a $1$. Después cambia solo $\sigma_1$ a $0.5$. ¿Qué curvas se desplazan o se estrechan? Observa que una marginal más estrecha tiene mayor altura: su área debe seguir siendo uno.</li>
+<li>Mueve la línea rosa desde la media hacia una cola. ¿Por qué disminuye el valor de la marginal? ¿Ese valor es una probabilidad?</li>
+</ol>
+<p><strong>Respuestas:</strong> al cambiar solo $\rho$, cambia la orientación y la concentración de la conjunta, mientras ambas marginales permanecen iguales. Con $\rho=0$ las variables son independientes <strong>en este modelo conjuntamente gaussiano</strong>; esta conclusión no vale para cualquier distribución. Cambiar $\mu_1$ desplaza la conjunta horizontalmente y la marginal verde, pero no la naranja. Reducir $\sigma_1$ estrecha ambas figuras en la dirección de $y_1$ y aumenta su altura de densidad; la marginal naranja se mantiene. En las colas hay menos densidad de valores de $Y_1$, pero para obtener una probabilidad hay que integrar la marginal sobre un intervalo.</p>
+<p><strong>Relación con el receptor:</strong> en el siguiente experimento se utiliza el caso particular $\mu_1=\mu_2=h$ y $\sigma_1=\sigma_2=\sigma$. Veremos cuánto reduce el ruido el promedio de dos observaciones. Las marginales, por sí solas, no bastan para calcular esa mejora: también hace falta su covarianza. Los controles del explorador anterior son independientes de los parámetros de ese experimento.</p>
 </div>
 </div>
 </div>
@@ -8083,6 +8151,7 @@ con a=0 recuperamos la entrada. rho no interviene en la segunda parte.</li>
 <h2 id="Referencias">Referencias<a class="anchor-link" href="#Referencias">¶</a></h2><p>Ejemplo y código propios para TDI.</p>
 <ul>
 <li>TDI, tema 4, apartados 4.4–4.5: «Visualizar la covarianza», «Estacionariedad», «Densidad espectral de potencia» y «Filtrado».</li>
+<li>A. El Gamal, Stanford EE278, <a href="https://isl.stanford.edu/~abbas/ee278/lect03.pdf">Lecture Notes 3: Random Vectors</a>: densidades conjunta y marginales, integración y matriz de covarianza.</li>
 <li>A. Papoulis y S. U. Pillai, <em>Probability, Random Variables, and Stochastic Processes</em>: probabilidad, momentos y procesos.</li>
 <li>J. G. Proakis y M. Salehi, <em>Digital Communications</em>: modelos de canal y ruido.</li>
 </ul>

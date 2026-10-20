@@ -5,10 +5,11 @@ La colección contiene cuatro ejemplos del **tema 2: teoría de la información*
 
 **[Abrir la web de ejemplos](https://msepulcre.github.io/tdi-ejemplos/)**
 
-Cada ejemplo dispone de un **HTML estático**, con explicaciones, código y resultados guardados,
+Cada ejemplo dispone de un **HTML**, con explicaciones, código y resultados guardados,
 y un **cuaderno Jupyter**, que se abre directamente en Google Colab mediante el botón «Abrir en Colab».
 Para experimentar en Colab no hace falta descargar archivos ni instalar Jupyter; se necesita una cuenta de Google para ejecutar.
 Los cambios realizados en una sesión de Colab no modifican los cuadernos originales de este repositorio.
+El ejemplo de covarianza del tema 4 incluye además un explorador de densidad conjunta y marginales con controles que funcionan directamente en la web, sin iniciar sesión.
 
 ## Ejemplos disponibles
 
