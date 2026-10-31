@@ -1,7 +1,7 @@
 # TDI · Ejemplos de teoría
 
 Material de **Tratamiento Digital de la Información** para leer ejemplos y experimentar con sus parámetros.
-La colección contiene cuatro ejemplos del **tema 2: teoría de la información**, cinco del **tema 3: codificación de canal** y cuatro del **tema 4: fundamentos del procesado estadístico**.
+La colección contiene cuatro ejemplos del **tema 2: teoría de la información**, cinco del **tema 3: codificación de canal**, cuatro del **tema 4: fundamentos del procesado estadístico** y cinco del **tema 5: estimación y decisión**.
 
 **[Abrir la web de ejemplos](https://msepulcre.github.io/tdi-ejemplos/)**
 
@@ -28,6 +28,11 @@ El ejemplo de covarianza del tema 4 incluye además un explorador de densidad co
 | 4.2–4.3 | [Un signo recibido no identifica siempre el símbolo: probabilidad y Bayes](vista_previa/tema_4_02_probabilidad_condicionada_y_bayes.html) | [Abrir en Colab](https://colab.research.google.com/github/msepulcre/tdi-ejemplos/blob/main/tema_4/02_probabilidad_condicionada_y_bayes.ipynb) |
 | 4.4–4.5 | [Muestras que comparten ruido: covarianza, promedio y filtrado](vista_previa/tema_4_03_covarianza_y_ruido_filtrado.html) | [Abrir en Colab](https://colab.research.google.com/github/msepulcre/tdi-ejemplos/blob/main/tema_4/03_covarianza_y_ruido_filtrado.ipynb) |
 | 4.3 y 4.5 | [Cuántos bits hacen falta: BER, variabilidad y cero errores](vista_previa/tema_4_04_ber_y_precision_del_experimento.html) | [Abrir en Colab](https://colab.research.google.com/github/msepulcre/tdi-ejemplos/blob/main/tema_4/04_ber_y_precision_del_experimento.ipynb) |
+| 5.1–5.2 | [Estimación de canales mediante pilotos y mínimos cuadrados](vista_previa/tema_5_01_pilotos_precision_y_minimos_cuadrados.html) | [Abrir en Colab](https://colab.research.google.com/github/msepulcre/tdi-ejemplos/blob/main/tema_5/01_pilotos_precision_y_minimos_cuadrados.ipynb) |
+| 5.3 | [Comparación de los estimadores MAP, MMSE y LMMSE](vista_previa/tema_5_02_previa_map_mmse_y_lmmse.html) | [Abrir en Colab](https://colab.research.google.com/github/msepulcre/tdi-ejemplos/blob/main/tema_5/02_previa_map_mmse_y_lmmse.ipynb) |
+| 5.2–5.3 | [Estimación lineal con observaciones correlacionadas](vista_previa/tema_5_03_correlacion_y_pesos_lmmse.html) | [Abrir en Colab](https://colab.research.google.com/github/msepulcre/tdi-ejemplos/blob/main/tema_5/03_correlacion_y_pesos_lmmse.ipynb) |
+| 5.3 | [Seguimiento de canales mediante el filtro de Kalman](vista_previa/tema_5_04_kalman_prediccion_e_incertidumbre.html) | [Abrir en Colab](https://colab.research.google.com/github/msepulcre/tdi-ejemplos/blob/main/tema_5/04_kalman_prediccion_e_incertidumbre.ipynb) |
+| 5.4–5.5 | [Detección binaria mediante ML, MAP y Neyman–Pearson](vista_previa/tema_5_05_umbrales_ml_map_y_roc.html) | [Abrir en Colab](https://colab.research.google.com/github/msepulcre/tdi-ejemplos/blob/main/tema_5/05_umbrales_ml_map_y_roc.ipynb) |
 
 Las instrucciones de ejecución están dentro de cada cuaderno. Las figuras HTML se incluyen en cada archivo;
 las fórmulas utilizan MathJax y pueden requerir conexión. Los cuadernos usan únicamente NumPy y Matplotlib
@@ -38,6 +43,11 @@ para los cálculos y no descargan datos ni instalan paquetes automáticamente.
 En la web, pulsa **Abrir en Colab** para experimentar en el navegador. Las instrucciones están dentro del cuaderno.
 También puedes descargar el archivo .ipynb y abrirlo en Jupyter local con NumPy y Matplotlib.
 
-Los ejemplos de los temas 2, 3 y 4 están aprobados. Cada tarjeta ofrece lectura HTML, apertura en Colab y descarga del cuaderno .ipynb.
+Los ejemplos de los temas 2, 3, 4 y 5 están aprobados. Cada tarjeta ofrece lectura HTML, apertura en Colab y descarga del cuaderno .ipynb.
 
 Los ejemplos de compresión del tema 2 analizan códigos, intervalos y frases dados y permiten variar parámetros de los problemas. No incluyen implementaciones de Huffman, Shannon–Fano, codificación aritmética ni LZ78.
+
+
+## Estimación y decisión
+
+Los cinco ejemplos del tema 5 incluyen estimación con pilotos, comparación MAP/MMSE/LMMSE, observaciones correlacionadas, filtro de Kalman y detección ML/MAP/Neyman–Pearson. La comparación bayesiana admite ganancias discretas configurables y una ganancia continua de previa uniforme. Se comparan ruidos gaussiano y de Laplace con la misma varianza; un caso de Laplace distingue la media LS y la mediana ML.
