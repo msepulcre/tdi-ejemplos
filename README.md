@@ -1,7 +1,7 @@
 # TDI · Ejemplos de teoría
 
 Material de **Tratamiento Digital de la Información** para leer ejemplos y experimentar con sus parámetros.
-La colección contiene cuatro ejemplos del **tema 2: teoría de la información**, cinco del **tema 3: codificación de canal**, cuatro del **tema 4: fundamentos del procesado estadístico** y cinco del **tema 5: estimación y decisión**.
+La colección contiene cuatro ejemplos del **tema 2: teoría de la información**, cinco del **tema 3: codificación de canal**, cuatro del **tema 4: fundamentos del procesado estadístico**, cinco del **tema 5: estimación y decisión** y cinco del **tema 6: ecualización**.
 
 **[Abrir la web de ejemplos](https://msepulcre.github.io/tdi-ejemplos/)**
 
@@ -33,6 +33,11 @@ El ejemplo de covarianza del tema 4 incluye además un explorador de densidad co
 | 5.2–5.3 | [Estimación lineal con observaciones correlacionadas](vista_previa/tema_5_03_correlacion_y_pesos_lmmse.html) | [Abrir en Colab](https://colab.research.google.com/github/msepulcre/tdi-ejemplos/blob/main/tema_5/03_correlacion_y_pesos_lmmse.ipynb) |
 | 5.3 | [Seguimiento de canales mediante el filtro de Kalman](vista_previa/tema_5_04_kalman_prediccion_e_incertidumbre.html) | [Abrir en Colab](https://colab.research.google.com/github/msepulcre/tdi-ejemplos/blob/main/tema_5/04_kalman_prediccion_e_incertidumbre.ipynb) |
 | 5.4–5.5 | [Detección binaria mediante ML, MAP y Neyman–Pearson](vista_previa/tema_5_05_umbrales_ml_map_y_roc.html) | [Abrir en Colab](https://colab.research.google.com/github/msepulcre/tdi-ejemplos/blob/main/tema_5/05_umbrales_ml_map_y_roc.ipynb) |
+| 6.1–6.2 | [Inversión del canal y truncamiento de ZF](vista_previa/tema_6_01_inversion_del_canal_y_truncamiento_zf.html) | [Abrir en Colab](https://colab.research.google.com/github/msepulcre/tdi-ejemplos/blob/main/tema_6/01_inversion_del_canal_y_truncamiento_zf.ipynb) |
+| 6.2 | [Diseño LMMSE con correlaciones y retardo de decisión](vista_previa/tema_6_02_diseno_lmmse_correlaciones_y_retardo.html) | [Abrir en Colab](https://colab.research.google.com/github/msepulcre/tdi-ejemplos/blob/main/tema_6/02_diseno_lmmse_correlaciones_y_retardo.ipynb) |
+| 6.2 | [Ecualización lineal de bloques de símbolos](vista_previa/tema_6_03_ecualizacion_lineal_por_bloques.html) | [Abrir en Colab](https://colab.research.google.com/github/msepulcre/tdi-ejemplos/blob/main/tema_6/03_ecualizacion_lineal_por_bloques.ipynb) |
+| 6.3 | [Realimentación de decisiones y detección de secuencias](vista_previa/tema_6_04_realimentacion_y_deteccion_de_secuencias.html) | [Abrir en Colab](https://colab.research.google.com/github/msepulcre/tdi-ejemplos/blob/main/tema_6/04_realimentacion_y_deteccion_de_secuencias.ipynb) |
+| 6.4 | [Entrenamiento y seguimiento mediante LMS](vista_previa/tema_6_05_entrenamiento_y_seguimiento_lms.html) | [Abrir en Colab](https://colab.research.google.com/github/msepulcre/tdi-ejemplos/blob/main/tema_6/05_entrenamiento_y_seguimiento_lms.ipynb) |
 
 Las instrucciones de ejecución están dentro de cada cuaderno. Las figuras HTML se incluyen en cada archivo;
 las fórmulas utilizan MathJax y pueden requerir conexión. Los cuadernos usan únicamente NumPy y Matplotlib
@@ -43,7 +48,7 @@ para los cálculos y no descargan datos ni instalan paquetes automáticamente.
 En la web, pulsa **Abrir en Colab** para experimentar en el navegador. Las instrucciones están dentro del cuaderno.
 También puedes descargar el archivo .ipynb y abrirlo en Jupyter local con NumPy y Matplotlib.
 
-Los ejemplos de los temas 2, 3, 4 y 5 están aprobados. Cada tarjeta ofrece lectura HTML, apertura en Colab y descarga del cuaderno .ipynb.
+Los ejemplos de los temas 2, 3, 4, 5 y 6 están aprobados. Cada tarjeta ofrece lectura HTML, apertura en Colab y descarga del cuaderno .ipynb.
 
 Los ejemplos de compresión del tema 2 analizan códigos, intervalos y frases dados y permiten variar parámetros de los problemas. No incluyen implementaciones de Huffman, Shannon–Fano, codificación aritmética ni LZ78.
 
@@ -51,3 +56,8 @@ Los ejemplos de compresión del tema 2 analizan códigos, intervalos y frases da
 ## Estimación y decisión
 
 Los cinco ejemplos del tema 5 incluyen estimación con pilotos, comparación MAP/MMSE/LMMSE, observaciones correlacionadas, filtro de Kalman y detección ML/MAP/Neyman–Pearson. La comparación bayesiana admite ganancias discretas configurables y una ganancia continua de previa uniforme. Se comparan ruidos gaussiano y de Laplace con la misma varianza; un caso de Laplace distingue la media LS y la mediana ML.
+
+
+## Ecualización
+
+Los cinco ejemplos del tema 6 permiten experimentar con inversión ZF y truncamiento, diseño LMMSE y retardo de decisión, ecualización por bloques, DFE y Viterbi, y entrenamiento LMS. Incluyen constelaciones BPSK y QPSK antes y después de ecualizar. Los experimentos se ejecutan en Python dentro de los cuadernos; los HTML muestran las explicaciones y las salidas guardadas.
