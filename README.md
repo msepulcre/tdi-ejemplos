@@ -1,7 +1,7 @@
 # TDI · Ejemplos de teoría
 
 Material de **Tratamiento Digital de la Información** para leer ejemplos y experimentar con sus parámetros.
-La colección contiene cuatro ejemplos del **tema 2: teoría de la información**, cinco del **tema 3: codificación de canal**, cuatro del **tema 4: fundamentos del procesado estadístico**, cinco del **tema 5: estimación y decisión** y cinco del **tema 6: ecualización**.
+La colección contiene cuatro ejemplos del **tema 2: teoría de la información**, cinco del **tema 3: codificación de canal**, cuatro del **tema 4: fundamentos del procesado estadístico**, cinco del **tema 5: estimación y decisión**, cinco del **tema 6: ecualización** y cinco del **tema 7: clasificación, regresión y aprendizaje automático**.
 
 **[Abrir la web de ejemplos](https://msepulcre.github.io/tdi-ejemplos/)**
 
@@ -39,16 +39,22 @@ El ejemplo de covarianza del tema 4 incluye además un explorador de densidad co
 | 6.3 | [Realimentación de decisiones y detección de secuencias](vista_previa/tema_6_04_realimentacion_y_deteccion_de_secuencias.html) | [Abrir en Colab](https://colab.research.google.com/github/msepulcre/tdi-ejemplos/blob/main/tema_6/04_realimentacion_y_deteccion_de_secuencias.ipynb) |
 | 6.4 | [Entrenamiento y seguimiento mediante LMS](vista_previa/tema_6_05_entrenamiento_y_seguimiento_lms.html) | [Abrir en Colab](https://colab.research.google.com/github/msepulcre/tdi-ejemplos/blob/main/tema_6/05_entrenamiento_y_seguimiento_lms.ipynb) |
 
+| 7.2 y 7.4.1–7.4.2 | [Clasificación y fronteras de decisión](vista_previa/tema_7_01_clasificacion_y_fronteras.html) | [Abrir en Colab](https://colab.research.google.com/github/msepulcre/tdi-ejemplos/blob/main/tema_7/01_clasificacion_y_fronteras.ipynb) |
+| 7.2 y 7.4.2 | [Margen y fronteras de las SVM](vista_previa/tema_7_02_maquinas_de_vectores_soporte.html) | [Abrir en Colab](https://colab.research.google.com/github/msepulcre/tdi-ejemplos/blob/main/tema_7/02_maquinas_de_vectores_soporte.ipynb) |
+| 7.3 y 7.4.2–7.4.3 | [Regresión y generalización](vista_previa/tema_7_03_regresion_y_generalizacion.html) | [Abrir en Colab](https://colab.research.google.com/github/msepulcre/tdi-ejemplos/blob/main/tema_7/03_regresion_y_generalizacion.ipynb) |
+| 7.4.1–7.4.2 | [Agrupamiento sin referencias](vista_previa/tema_7_04_agrupamiento_sin_referencias.html) | [Abrir en Colab](https://colab.research.google.com/github/msepulcre/tdi-ejemplos/blob/main/tema_7/04_agrupamiento_sin_referencias.ipynb) |
+| 7.4.3–7.4.4 | [Entrenamiento e inferencia de redes neuronales](vista_previa/tema_7_05_entrenamiento_de_redes_neuronales.html) | [Abrir en Colab](https://colab.research.google.com/github/msepulcre/tdi-ejemplos/blob/main/tema_7/05_entrenamiento_de_redes_neuronales.ipynb) |
+
 Las instrucciones de ejecución están dentro de cada cuaderno. Las figuras HTML se incluyen en cada archivo;
-las fórmulas utilizan MathJax y pueden requerir conexión. Los cuadernos usan únicamente NumPy y Matplotlib
-para los cálculos y no descargan datos ni instalan paquetes automáticamente.
+las fórmulas utilizan MathJax y pueden requerir conexión. Los cuadernos utilizan NumPy y Matplotlib; los del tema 7 incorporan scikit-learn
+para ajustar los modelos y no descargan datos ni instalan paquetes automáticamente.
 
 ## Uso de los cuadernos
 
 En la web, pulsa **Abrir en Colab** para experimentar en el navegador. Las instrucciones están dentro del cuaderno.
-También puedes descargar el archivo .ipynb y abrirlo en Jupyter local con NumPy y Matplotlib.
+También puedes descargar el archivo .ipynb y abrirlo en Jupyter local. Las dependencias se recogen en `requirements.txt`; para el tema 7 se utiliza también scikit-learn.
 
-Los ejemplos de los temas 2, 3, 4, 5 y 6 están aprobados. Cada tarjeta ofrece lectura HTML, apertura en Colab y descarga del cuaderno .ipynb.
+Los ejemplos de los temas 2, 3, 4, 5, 6 y 7 están aprobados. Cada tarjeta ofrece lectura HTML, apertura en Colab y descarga del cuaderno .ipynb.
 
 Los ejemplos de compresión del tema 2 analizan códigos, intervalos y frases dados y permiten variar parámetros de los problemas. No incluyen implementaciones de Huffman, Shannon–Fano, codificación aritmética ni LZ78.
 
@@ -61,3 +67,8 @@ Los cinco ejemplos del tema 5 incluyen estimación con pilotos, comparación MAP
 ## Ecualización
 
 Los cinco ejemplos del tema 6 permiten experimentar con inversión ZF y truncamiento, diseño LMMSE y retardo de decisión, ecualización por bloques, DFE y Viterbi, y entrenamiento LMS. Incluyen constelaciones BPSK y QPSK antes y después de ecualizar. Los experimentos se ejecutan en Python dentro de los cuadernos; los HTML muestran las explicaciones y las salidas guardadas.
+
+
+## Clasificación, regresión y aprendizaje automático
+
+Los cinco ejemplos del tema 7 presentan clasificación gaussiana, vecinos y logística; SVM y vectores soporte; regresión y generalización; agrupamiento sin referencias; y entrenamiento e inferencia de redes neuronales. Sus HTML permiten cambiar controles para explorar configuraciones calculadas por los propios cuadernos. Las explicaciones no añaden ecuaciones. Para utilizar otros valores o recalcular los modelos, abre el cuaderno en Colab o Jupyter.
